@@ -1,14 +1,14 @@
 {
     "masterVersionFile":"https://raw.githubusercontent.com/andrzejsokolowski/starsector-the-everything-shop/main/the_everything_shop.version",
-    "starsectorVersion":"0.98.5a-RC4",
+    "starsectorVersion":"0.98.5a-RC10",
     "modName":"The Everything Shop",
     "modThreadId":36286,
-    "directDownloadURL":"https://github.com/andrzejsokolowski/starsector-the-everything-shop/releases/download/v1.2.2/TheEverythingShop-1.2.2.zip",
+    "directDownloadURL":"https://github.com/andrzejsokolowski/starsector-the-everything-shop/releases/download/v1.2.3/TheEverythingShop-1.2.3.zip",
     "changelogURL":"https://raw.githubusercontent.com/andrzejsokolowski/starsector-the-everything-shop/main/changelog.txt",
     "modVersion":
     {
         "major":1,
         "minor":2,
-        "patch":2
+        "patch":3
     }
 }

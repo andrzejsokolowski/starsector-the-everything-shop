@@ -5,6 +5,7 @@ import exiledsector.items.ItemData;
 import exiledsector.items.ItemDefinition;
 import exiledsector.items.ItemDefinitions;
 import exiledsector.items.ItemType;
+import exiledsector.items.modifier.ItemRoll;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +39,7 @@ final class ExiledSectorBridge {
         List<String[]> out = new ArrayList<String[]>();
         for (ItemDefinition def : ItemDefinitions.ofType(ItemType.STAR_CHART)) {
             for (int tier = 1; tier <= maxTier; tier++) {
-                add(out, ItemData.rolledAtTier(def, random.nextLong(), tier));
+                add(out, ItemData.rolled(def, random.nextLong(), ItemRoll.atTier(tier)));
             }
         }
         return out;

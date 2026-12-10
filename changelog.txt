@@ -1,3 +1,7 @@
+Version 1.2.3 (2026-12-10)
+- Now lists Starsector 0.98.5a-RC10 as its game version
+- The RogueLike Shop works with Exiled Sector 0.15.2 again: it stocks its items and star charts
+
 Version 1.2.2 (2026-11-16)
 - Exotica Exotics and Exotica Upgrades cost ten times as much
 - New pictures for the Treasury and RogueLike Shop shops
