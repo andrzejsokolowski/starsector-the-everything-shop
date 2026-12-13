@@ -111,6 +111,10 @@ public class EverythingShopModPlugin extends BaseModPlugin implements LunaSettin
         register(roguelike, "tes_rl_nanoswarms", "tes_enable_roguelike_shop", true, exiled);
         register(roguelike, "tes_rl_engrams", "tes_enable_roguelike_shop", true, exiled);
         register(roguelike, "tes_rl_ciphers", "tes_enable_roguelike_shop", true, exiled);
+
+        // --- 1.3.0 Home Furnishings: Landlordsector's furniture and items ---
+        register(GateOfBabylon.FURNISHINGS_ID, "tes_furniture", "tes_enable_furniture", true,
+                GateOfBabylon.landlordsectorOn());
     }
 
     @Override
@@ -146,7 +150,8 @@ public class EverythingShopModPlugin extends BaseModPlugin implements LunaSettin
     @Override
     public void beforeGameSave() {
         try {
-            for (String stationId : new String[] { GateOfBabylon.TREASURY_ID, GateOfBabylon.ROGUELIKE_ID, "tes_ai_store" }) {
+            for (String stationId : new String[] { GateOfBabylon.TREASURY_ID, GateOfBabylon.ROGUELIKE_ID, "tes_ai_store",
+                    GateOfBabylon.FURNISHINGS_ID }) {
                 SectorEntityToken entity = Global.getSector().getEntityById(stationId);
                 if (entity == null || entity.getMarket() == null) continue;
                 for (SubmarketAPI submarket : entity.getMarket().getSubmarketsCopy()) {

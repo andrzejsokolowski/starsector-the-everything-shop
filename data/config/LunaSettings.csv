@@ -40,3 +40,4 @@ tes_enable_treasury_modspecs,,,,Hullmod Specs,,Boolean,true,,,,The Treasury: one
 tes_enable_treasury_exotics,,,,Exotica Exotics,,Boolean,true,,,,"The Treasury, with Exotica Technologies only: every exotic chip in every form.",,,,,Treasury
 tes_enable_treasury_upgrades,,,,Exotica Upgrades,,Boolean,true,,,,"The Treasury, with Exotica Technologies only: every upgrade chip at every level.",,,,,Treasury
 tes_enable_roguelike_shop,,,,RogueLike Shop,,Boolean,true,,,,"With Exiled Sector only: a station selling its consumables, star charts, hull items, nanoswarms, engrams and ciphers, 999 of each.",,,,,Treasury
+tes_enable_furniture,,,,Home Furnishings,,Boolean,true,,,,"With Landlordsector only: a station selling every piece of furniture and every item from Landlordsector, 999 of each.",,,,,Treasury

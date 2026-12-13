@@ -43,6 +43,23 @@ public class GateOfBabylon {
         createMallStation(system, center, ROGUELIKE_ID, "station_side04", "RogueLike Shop", 20f, STATION_RADIUS);
     }
 
+    /** 1.3.0: Landlordsector's furniture and items, between Elite Vessels and General Trade. */
+    public static final String FURNISHINGS_ID = "tes_furnishings";
+    /** Landlordsector's mod id. */
+    public static final String LANDLORDSECTOR = "landlordsector";
+
+    public static boolean landlordsectorOn() {
+        try {
+            return Global.getSettings().getModManager().isModEnabled(LANDLORDSECTOR);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static void createFurnishingsStation(StarSystemAPI system, SectorEntityToken center) {
+        createMallStation(system, center, FURNISHINGS_ID, "station_midline3", "Home Furnishings", 60f, STATION_RADIUS);
+    }
+
     /**
      * Brings a Gate of Babylon from an older version up to date: The Treasury moves next to the
      * jump point, the RogueLike Shop is built when Exiled Sector is on, and no station keeps an
@@ -63,6 +80,10 @@ public class GateOfBabylon {
 
         if (system.getEntityById(ROGUELIKE_ID) == null && ExiledSectorCompat.isAvailable()) {
             createRoguelikeStation(system, center);
+        }
+        // 1.3.0: Home Furnishings, built when Landlordsector is on (like the RogueLike Shop with Exiled Sector).
+        if (system.getEntityById(FURNISHINGS_ID) == null && landlordsectorOn()) {
+            createFurnishingsStation(system, center);
         }
 
         for (SectorEntityToken entity : system.getAllEntities()) {
@@ -145,6 +166,9 @@ public class GateOfBabylon {
         createMallStation(system, center, "tes_ai_store", "station_hightech3", "[REDACTED]", 0f, stationRadius);
         if (ExiledSectorCompat.isAvailable()) {
             createRoguelikeStation(system, center);
+        }
+        if (landlordsectorOn()) {
+            createFurnishingsStation(system, center);
         }
         createMallStation(system, center, "tes_elite_store", "station_midline3", "Elite Vessels", 40f, stationRadius);
         createMallStation(system, center, "tes_general_store", "station_lowtech3", "General Trade", 80f, stationRadius);
@@ -363,8 +387,12 @@ public class GateOfBabylon {
     }
 
     private static long getStartingSeed() {
-        String seedStr = Global.getSector().getSeedString().replaceAll("[^0-9]", "");
-        return Long.parseLong(seedStr);
+        // 1.3.0: a game started without a seed string (or one with no digits) used to crash here.
+        String seed = Global.getSector().getSeedString();
+        String digits = seed == null ? "" : seed.replaceAll("[^0-9]", "");
+        if (digits.isEmpty()) return seed == null ? 0L : seed.hashCode();
+        if (digits.length() > 18) digits = digits.substring(0, 18);
+        return Long.parseLong(digits);
     }
 
     private static void clearDeepHyper(SectorEntityToken entity, float radius) {

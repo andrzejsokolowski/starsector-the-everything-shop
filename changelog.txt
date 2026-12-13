@@ -1,3 +1,6 @@
+Version 1.3.0 (2026-12-13)
+- With Landlordsector: a new station, Home Furnishings, sells every piece of furniture and every item from Landlordsector, 999 of each. It is also built in a game you already started. It can be turned off in the mod's settings
+
 Version 1.2.3 (2026-12-10)
 - Now lists Starsector 0.98.5a-RC10 as its game version
 - The RogueLike Shop works with Exiled Sector 0.15.2 again: it stocks its items and star charts

@@ -7,22 +7,22 @@ in 1.0.0 (before that, versions 3.1 to 3.2.1 were "Extra Submarkets - Oddisz+Bab
 instructions apply to this repository, including when it is opened without the parent mod
 workspace. The workspace `AGENTS.md` one folder up governs Git identity and communication.
 
-## Notion
+## Venolio
 
-Tasks and history: the mod's board in Andrzej's Notion, under **Starsector mods**
-(`collection://4ddc9708-d3a5-4446-9241-ee894aae1f65`; ticket ids still start with ESM). Working
-rules and game API notes: **Claude Information** (`collection://7bf9b1d6-b9e5-4b62-87f1-757bbaa51919`),
-starting with "Start here: working on Starsector mods through Notion". Read the board before
-working, give every task a ticket and keep it current. The Notion tools are deferred: load them
-with ToolSearch first.
+Tasks and history: the mod's board in the author's Venolio app (space Local files, page Starsector
+mods), database `8f200b04-6a93-4697-b36f-3d0934ed5cd9` (ticket ids still start with ESM). Working
+rules and game API notes: **Claude Information** (database `403b0ef6-5c01-4432-a3d3-5e6384ec98c2`),
+starting with "Start here: working on Starsector mods through Venolio". Read the board before
+working, give every task a ticket and keep it current. Venolio shows no ticket numbers yet, so find
+a ticket by its title. Notion is no longer used (since 2026-12-08). The Venolio tools
+(`mcp__venolio__*`) are deferred: load them with ToolSearch first.
 
-Update the board during the work, not only at release time. Before changing files, put the
-message on its ticket: a new request gets a new ticket (In progress), and a problem Andrzej
-reports on Needs Human Test work moves that ticket to Changes Requested with the notes quoted.
-Before ending the turn, update the ticket's body (What was done, How, Commits, Test list) and
-its Status, Version and End date. Read the board with `notion-query-data-sources` mode `view`
-on `view://3fd20ca7-5d20-8183-beb2-000c7c3d5397` or `notion-fetch` a ticket. SQL and rows mode share a
-small quota that runs out. The workspace `AGENTS.md` has the full routine.
+Update the board during the work, not only at release time. Before changing files, put the message
+on its ticket: a new request gets a new ticket (In progress), and a problem the author reports on
+Needs Human Test work moves that ticket to Changes Requested with the notes quoted. Before ending
+the turn, update the ticket's body (What was done, How, Commits, Test list) and its Status, Version
+and End date. Read the board with `query_database` on the database id above, and open a ticket with
+`fetch` or `get_page`. The workspace `AGENTS.md` has the full routine.
 
 ## Essentials
 
@@ -54,6 +54,10 @@ small quota that runs out. The workspace `AGENTS.md` has the full routine.
   RogueLike Shop's six tabs by id (`RoguelikeShopBase.kindOf`).
 - Station Augments is touched only by `StationAugmentsBridge` through `StationAugmentsCompat` (same
   pattern), to hide Station Augment blueprints the player already knows. Compile-only too.
+- 1.3.0: Home Furnishings (`tes_furnishings`, `GateOfBabylon.FURNISHINGS_ID`) is built when Landlordsector
+  (`landlordsector`) is on, also in an older save (`updateExistingSystem`). Its one shop, Furniture
+  (`tes_furniture`, `HomeFurnishings`, LunaLib `tes_enable_furniture`), sells every special item whose id starts
+  with `lls_`, so new Landlordsector items show up without a change here. No code link to Landlordsector.
 - Blueprints and Hullmod Specs sell one of each and remember what the player bought there
   (`TreasuryShopBase.boughtKeys`, saved with the game); every Treasury shop sorts by mod, then name.
 - Which special items are sold: `theeverythingshop.items.SpecialItemRules` (plain items),

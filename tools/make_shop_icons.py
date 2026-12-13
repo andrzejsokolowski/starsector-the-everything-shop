@@ -181,6 +181,18 @@ def cipher(d):
         d.rectangle(p(x, cy + 12, x + 16, cy + 12 + h), fill=GOLD)
 
 
+def armchair(d):
+    """1.3.0 Furniture (Landlordsector): an armchair."""
+    d.rounded_rectangle(p(CX - 70, 52, CX + 70, 150), radius=18 * S, fill=GOLD)
+    d.rounded_rectangle(p(CX - 54, 66, CX + 54, 140), radius=12 * S, fill=NAVY)
+    for x0 in (CX - 104, CX + 64):
+        d.rounded_rectangle(p(x0, 96, x0 + 40, 186), radius=14 * S, fill=GOLD)
+    d.rounded_rectangle(p(CX - 66, 140, CX + 66, 186), radius=10 * S, fill=GOLD)
+    d.line(pts([(CX - 64, 150), (CX + 64, 150)]), fill=NAVY, width=3 * S)
+    for x in (CX - 94, CX + 84):
+        d.rectangle(p(x - 6, 186, x + 6, 210), fill=GOLD)
+
+
 ICONS = {
     "specials": gem,
     "blueprints": blueprint,
@@ -193,6 +205,7 @@ ICONS = {
     "rl_nanoswarms": swarm,
     "rl_engrams": engram,
     "rl_ciphers": cipher,
+    "furniture": armchair,
 }
 
 

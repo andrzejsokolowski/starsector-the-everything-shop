@@ -34,6 +34,7 @@ tes_fighter_interceptor,Interceptor Wings,,"Every interceptor-role wing in the s
 tes_fighter_assault,Assault Wings,,"Every assault-role fighter wing in the sector, sold at a premium.",theeverythingshop.world.submarkets.ExtraStoreFighterAssault,graphics/factions/extra_market_faction_of_the_month.png,413
 tes_fighter_support,Support Wings,,"Every support-role fighter wing in the sector, sold at a premium.",theeverythingshop.world.submarkets.ExtraStoreFighterSupport,graphics/factions/extra_market_faction_of_the_month.png,414
 tes_treasury_specials,Specials,,"Every special item you can use, 999 of each.",theeverythingshop.world.submarkets.TreasurySpecials,graphics/factions/tes_shop_specials.png,300
+tes_furniture,Furniture,,"Every piece of furniture and every item from Landlordsector, 999 of each.",theeverythingshop.world.submarkets.HomeFurnishings,graphics/factions/tes_shop_furniture.png,300
 tes_treasury_blueprints,Blueprints,,"One of each blueprint you don't know yet, plus blueprint items you use up.",theeverythingshop.world.submarkets.TreasuryBlueprints,graphics/factions/tes_shop_blueprints.png,301
 tes_treasury_modspecs,Hullmod Specs,,One spec for each hull mod you don't know yet.,theeverythingshop.world.submarkets.TreasuryModspecs,graphics/factions/tes_shop_modspecs.png,302
 tes_treasury_exotics,Exotica Exotics,,"Every Exotica exotic chip in every form, 999 of each.",theeverythingshop.world.submarkets.TreasuryExotics,graphics/factions/tes_shop_exotics.png,303
