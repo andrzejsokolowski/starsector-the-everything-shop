@@ -8,8 +8,7 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import theeverythingshop.compat.ExiledSectorCompat;
 import theeverythingshop.compat.ExoticaCompat;
 import theeverythingshop.world.GateOfBabylon;
-import theeverythingshop.world.submarkets.ExtraStoreAICores;
-import theeverythingshop.world.submarkets.TreasuryShopBase;
+import theeverythingshop.world.submarkets.EmptiedForSave;
 import com.fs.starfarer.api.campaign.SubmarketPlugin;
 import com.fs.starfarer.api.campaign.econ.SubmarketAPI;
 import lunalib.lunaSettings.LunaSettings;
@@ -151,16 +150,13 @@ public class EverythingShopModPlugin extends BaseModPlugin implements LunaSettin
     public void beforeGameSave() {
         try {
             for (String stationId : new String[] { GateOfBabylon.TREASURY_ID, GateOfBabylon.ROGUELIKE_ID, "tes_ai_store",
-                    GateOfBabylon.FURNISHINGS_ID }) {
+                    GateOfBabylon.FURNISHINGS_ID, "tes_ship_procurement", "tes_ai_ship_procurement",
+                    "tes_weap_ballistic", "tes_weap_energy", "tes_weap_missile", "tes_fighter_store" }) {
                 SectorEntityToken entity = Global.getSector().getEntityById(stationId);
                 if (entity == null || entity.getMarket() == null) continue;
                 for (SubmarketAPI submarket : entity.getMarket().getSubmarketsCopy()) {
                     SubmarketPlugin plugin = submarket.getPlugin();
-                    if (plugin instanceof TreasuryShopBase) {
-                        ((TreasuryShopBase) plugin).clearForSave();
-                    } else if (plugin instanceof ExtraStoreAICores) {
-                        ((ExtraStoreAICores) plugin).clearForSave();
-                    }
+                    if (plugin instanceof EmptiedForSave) ((EmptiedForSave) plugin).clearForSave();
                 }
             }
         } catch (Throwable t) {

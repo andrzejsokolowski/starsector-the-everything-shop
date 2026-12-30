@@ -13,7 +13,7 @@ import theeverythingshop.ShopSettings;
  * Catalogue of every fighter wing of one role (bomber/fighter/interceptor/assault/support),
  * sold as fighter chips at the configured price multiple. One submarket per role.
  */
-public abstract class ExtraStoreFighterProcurementBase extends BaseSubmarketPlugin {
+public abstract class ExtraStoreFighterProcurementBase extends BaseSubmarketPlugin implements EmptiedForSave {
 
     protected static final float RESTOCK_INTERVAL_DAYS = 30f;
     protected static final int STACK = 5;
@@ -23,7 +23,8 @@ public abstract class ExtraStoreFighterProcurementBase extends BaseSubmarketPlug
 
     @Override
     public void updateCargoPrePlayerInteraction() {
-        if (sinceLastCargoUpdate < RESTOCK_INTERVAL_DAYS) return;
+        // Emptied before each save (clearForSave), so empty shelves are filled whatever the date.
+        if (sinceLastCargoUpdate < RESTOCK_INTERVAL_DAYS && !getCargo().isEmpty()) return;
         sinceLastCargoUpdate = 0f;
 
         CargoAPI cargo = getCargo();
@@ -40,6 +41,15 @@ public abstract class ExtraStoreFighterProcurementBase extends BaseSubmarketPlug
             }
         }
         cargo.sort();
+    }
+
+    /** Empty the shelves before a save: a whole catalogue would bloat it. */
+    @Override
+    public void clearForSave() {
+        CargoAPI cargo = getCargoNullOk();
+        if (cargo == null) return;
+        cargo.clear();
+        cargo.removeEmptyStacks();
     }
 
     @Override

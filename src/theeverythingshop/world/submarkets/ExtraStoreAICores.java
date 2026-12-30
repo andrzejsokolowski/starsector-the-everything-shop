@@ -26,7 +26,7 @@ import static theeverythingshop.EverythingShopModPlugin.MOD_ID;
  * A commodity is a core if it has the ai_core tag, the ai_cores demand class, or a core
  * officer or admin plugin (RAT, Tahlan, Crab Shack and others only have the plugin).
  */
-public class ExtraStoreAICores extends BaseSubmarketPlugin {
+public class ExtraStoreAICores extends BaseSubmarketPlugin implements EmptiedForSave {
 
     public static final Logger log = Global.getLogger(ExtraStoreAICores.class);
     public static final int STOCK = 999;
@@ -96,6 +96,7 @@ public class ExtraStoreAICores extends BaseSubmarketPlugin {
     }
 
     /** Empty the shelves before a save; they fill again on the next visit. */
+    @Override
     public void clearForSave() {
         getCargo().clear();
         getCargo().removeEmptyStacks();

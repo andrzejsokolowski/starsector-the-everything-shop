@@ -1,3 +1,8 @@
+Version 1.3.1 (2026-12-30)
+- Smaller saves: the ship, AI ship, weapon and fighter stations no longer keep their stock in the save. They fill up again on your next visit.
+- Because of that, ships, weapons and wings you bought there are back in stock after each save.
+- What you keep in storage at the stations is not touched.
+
 Version 1.3.0 (2026-12-13)
 - With Landlordsector: a new station, Home Furnishings, sells every piece of furniture and every item from Landlordsector, 999 of each. It is also built in a game you already started. It can be turned off in the mod's settings
 

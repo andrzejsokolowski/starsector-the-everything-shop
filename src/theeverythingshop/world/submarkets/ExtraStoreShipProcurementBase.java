@@ -22,10 +22,13 @@ import java.util.List;
  * The work is split across one submarket per hull size (and AI vs non-AI) so that
  * each catalogue stays small enough to build without a noticeable hitch.
  */
-public abstract class ExtraStoreShipProcurementBase extends BaseSubmarketPlugin {
+public abstract class ExtraStoreShipProcurementBase extends BaseSubmarketPlugin implements EmptiedForSave {
 
     /** In-game days between full restocks of the catalogue. */
     protected static final float RESTOCK_INTERVAL_DAYS = 30f;
+
+    /** The stock was checked since the game was loaded. Only a save from before 1.3.1 brings any along. */
+    private transient boolean checked;
 
     /** Which hull size this submarket lists. */
     protected abstract ShipAPI.HullSize getSizeFilter();
@@ -44,14 +47,17 @@ public abstract class ExtraStoreShipProcurementBase extends BaseSubmarketPlugin 
     @Override
     public void updateCargoPrePlayerInteraction() {
         // Self-heal: drop any stock that no longer passes the filters (e.g. a bad hull
-        // left in saved stock by an older build). Cheap, and runs even when the periodic
-        // full rebuild below is skipped, so existing saves are fixed on the next visit.
-        pruneStaleStock();
-
-        if (sinceLastCargoUpdate < RESTOCK_INTERVAL_DAYS) return;
-        sinceLastCargoUpdate = 0f;
+        // left in saved stock by an older build). Once for each time the game is loaded: what is
+        // stocked after that passed the filters already.
+        if (!checked) pruneStaleStock();
+        checked = true;
 
         CargoAPI cargo = getCargo();
+        // Emptied before each save (clearForSave), so empty shelves are filled whatever the date.
+        if (sinceLastCargoUpdate < RESTOCK_INTERVAL_DAYS
+                && !cargo.getMothballedShips().getMembersListCopy().isEmpty()) return;
+        sinceLastCargoUpdate = 0f;
+
         cargo.clear();
         cargo.getMothballedShips().clear();
         cargo.removeEmptyStacks();
@@ -76,6 +82,16 @@ public abstract class ExtraStoreShipProcurementBase extends BaseSubmarketPlugin 
         }
 
         cargo.sort();
+    }
+
+    /** Empty the docks before a save: every hull in the game, built, would bloat it. */
+    @Override
+    public void clearForSave() {
+        CargoAPI cargo = getCargoNullOk();
+        if (cargo == null) return;
+        cargo.clear();
+        cargo.getMothballedShips().clear();
+        cargo.removeEmptyStacks();
     }
 
     /**

@@ -13,7 +13,7 @@ import theeverythingshop.ShopSettings;
  * Catalogue of every weapon of one mount type (ballistic/energy/missile) and one size
  * (small/medium/large), sold at the configured price multiple. One submarket per (type,size).
  */
-public abstract class ExtraStoreWeaponProcurementBase extends BaseSubmarketPlugin {
+public abstract class ExtraStoreWeaponProcurementBase extends BaseSubmarketPlugin implements EmptiedForSave {
 
     protected static final float RESTOCK_INTERVAL_DAYS = 30f;
 
@@ -23,7 +23,8 @@ public abstract class ExtraStoreWeaponProcurementBase extends BaseSubmarketPlugi
 
     @Override
     public void updateCargoPrePlayerInteraction() {
-        if (sinceLastCargoUpdate < RESTOCK_INTERVAL_DAYS) return;
+        // Emptied before each save (clearForSave), so empty shelves are filled whatever the date.
+        if (sinceLastCargoUpdate < RESTOCK_INTERVAL_DAYS && !getCargo().isEmpty()) return;
         sinceLastCargoUpdate = 0f;
 
         CargoAPI cargo = getCargo();
@@ -41,6 +42,15 @@ public abstract class ExtraStoreWeaponProcurementBase extends BaseSubmarketPlugi
             }
         }
         cargo.sort();
+    }
+
+    /** Empty the shelves before a save: a whole catalogue would bloat it. */
+    @Override
+    public void clearForSave() {
+        CargoAPI cargo = getCargoNullOk();
+        if (cargo == null) return;
+        cargo.clear();
+        cargo.removeEmptyStacks();
     }
 
     private int stackSize() {

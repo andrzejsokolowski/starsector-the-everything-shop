@@ -27,7 +27,7 @@ import java.util.Set;
  * shops), a restock every 30 days, prices set by the player's standing with the
  * Independents, no selling back. Shelves are sorted by mod, then by name.
  */
-public abstract class TreasuryShopBase extends BaseSubmarketPlugin {
+public abstract class TreasuryShopBase extends BaseSubmarketPlugin implements EmptiedForSave {
 
     public static final Logger log = Global.getLogger(TreasuryShopBase.class);
 
@@ -155,6 +155,7 @@ public abstract class TreasuryShopBase extends BaseSubmarketPlugin {
      * Empty the shelves before a save: thousands of stacks would bloat the save, and a save
      * holding items of a mod that was removed later would not load. They fill again on the next visit.
      */
+    @Override
     public void clearForSave() {
         getCargo().clear();
         getCargo().getMothballedShips().clear();

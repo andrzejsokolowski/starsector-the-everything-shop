@@ -58,6 +58,9 @@ and End date. Read the board with `query_database` on the database id above, and
   (`landlordsector`) is on, also in an older save (`updateExistingSystem`). Its one shop, Furniture
   (`tes_furniture`, `HomeFurnishings`, LunaLib `tes_enable_furniture`), sells every special item whose id starts
   with `lls_`, so new Landlordsector items show up without a change here. No code link to Landlordsector.
+- Shops that are `EmptiedForSave` (Treasury, AI Cores, and since 1.3.1 the ship, AI ship, weapon and fighter procurement stations)
+  are emptied in `beforeGameSave` and filled again on the next visit, so their stock never bloats a save. A new shop that only
+  restocks fixed goods should be one too. Player storage is never emptied.
 - Blueprints and Hullmod Specs sell one of each and remember what the player bought there
   (`TreasuryShopBase.boughtKeys`, saved with the game); every Treasury shop sorts by mod, then name.
 - Which special items are sold: `theeverythingshop.items.SpecialItemRules` (plain items),
